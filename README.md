@@ -5,7 +5,7 @@ Página de Molinos & Cía. para que un comprador calcule su pedido de fertilizan
 - **Sin cuenta:** elige producto y cantidad, y ve su lista y el total en soles.
 - **Con cuenta:** ve el detalle por producto y genera la imagen del resumen.
 - **Molinos:** quien tiene permiso ve el botón «Precios» y publica los precios en dólares.
-- **Tipo de cambio:** venta de la SBS. Nadie lo edita en la página. Con el secreto `DECOLECTA_TOKEN` se pide por fecha a [Decolecta](https://decolecta.gitbook.io/docs/servicios/integrations-1); sin él, o si falla, se lee del BCRP, que trae el mismo dato uno o dos días hábiles después. La página muestra la fecha del dato y no usa uno de más de 10 días.
+- **Tipo de cambio:** venta de la SBS. Nadie lo edita en la página. Con el secreto `DECOLETA_TOKEN` se pide por fecha a [Decolecta](https://decolecta.gitbook.io/docs/servicios/integrations-1); sin él, o si falla, se lee del BCRP, que trae el mismo dato uno o dos días hábiles después. La página muestra la fecha del dato y no usa uno de más de 10 días.
 
 ## Estado
 
@@ -18,7 +18,7 @@ Con `FB_CFG = null` en `index.html`, la página está en modo de prueba: cuentas
 3. Crea la base de Firestore y publica las reglas de `firestore.rules`.
 4. Registra una app web y copia su `firebaseConfig` en `FB_CFG`.
 5. En «Configuración del proyecto», «Cuentas de servicio», genera una clave privada y guárdala en GitHub como el secreto `FIREBASE_SERVICE_ACCOUNT`. Nunca la subas al repositorio.
-6. Crea una cuenta en [Decolecta](https://decolecta.com/profile/), genera un token y guárdalo en GitHub como el secreto `DECOLECTA_TOKEN`.
+6. Crea una cuenta en [Decolecta](https://decolecta.com/profile/), genera un token y guárdalo en GitHub como el secreto `DECOLETA_TOKEN`.
 7. Para dar permiso de precios a una persona, crea un documento en la colección `admins` cuyo ID sea su UID de Authentication.
 
 ## Automático
