@@ -1,4 +1,4 @@
-# Lee la venta SBS del dólar en el BCRP y la guarda en Firestore (publico/tc).
+# Lee la venta SBS del dólar (Decolecta y, de respaldo, el BCRP) y la guarda en Firestore (publico/tc).
 # Mientras no exista el secreto FIREBASE_SERVICE_ACCOUNT, solo muestra el dato.
 name: Actualizar tipo de cambio
 on:
@@ -6,6 +6,11 @@ on:
     - cron: '7 12-23/2 * * *' # cada 2 horas, de 7:07 a. m. a 5:07 p. m. en Perú
     - cron: '7 1 * * *' # 8:07 p. m. en Perú
   workflow_dispatch:
+    inputs:
+      comparar:
+        description: Solo comparar Decolecta con el BCRP
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -14,7 +19,9 @@ jobs:
     timeout-minutes: 5
     env:
       FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      DECOLECTA_TOKEN: ${{ secrets.DECOLECTA_TOKEN }}
+      COMPARAR: ${{ inputs.comparar }}
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then node scripts/actualizar-tc.mjs --ver; else node scripts/actualizar-tc.mjs; fi
+          if [ "$COMPARAR" = true ]; then node scripts/actualizar-tc.mjs --comparar; elif [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then node scripts/actualizar-tc.mjs --ver; else node scripts/actualizar-tc.mjs; fi
