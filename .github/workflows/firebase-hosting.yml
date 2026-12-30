@@ -1,0 +1,28 @@
+# Publica la página en Firebase Hosting cada vez que se actualiza la rama main.
+# Mientras no exista el secreto FIREBASE_SERVICE_ACCOUNT, no publica nada.
+name: Publicar en Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CUENTA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: proyecto
+        run: |
+          if [ -z "$CUENTA" ]; then echo "::notice::Falta el secreto FIREBASE_SERVICE_ACCOUNT: todavía no se publica."; exit 0; fi
+          echo "id=$(jq -r .project_id <<< "$CUENTA")" >> "$GITHUB_OUTPUT"
+      - if: steps.proyecto.outputs.id
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ steps.proyecto.outputs.id }}
+          channelId: live

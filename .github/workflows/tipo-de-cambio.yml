@@ -1,0 +1,20 @@
+# Lee la venta SBS del dólar en el BCRP y la guarda en Firestore (publico/tc).
+# Mientras no exista el secreto FIREBASE_SERVICE_ACCOUNT, solo muestra el dato.
+name: Actualizar tipo de cambio
+on:
+  schedule:
+    - cron: '7 12-23/2 * * *' # cada 2 horas, de 7:07 a. m. a 5:07 p. m. en Perú
+    - cron: '7 1 * * *' # 8:07 p. m. en Perú
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then node scripts/actualizar-tc.mjs --ver; else node scripts/actualizar-tc.mjs; fi
