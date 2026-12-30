@@ -691,10 +691,11 @@ rateNote();calc();
 /* ===== QUIÉN PUEDE CAMBIAR PRECIOS =====
    En Firestore, crea un documento en la colección «admins» cuyo ID sea el UID de esa persona. */
 /* ===== CUENTAS DE COMPRADORES =====
-   FB_CFG: datos de un proyecto de Firebase NUEVO, solo para la calculadora.
-   No uses el proyecto de las charlas: los compradores quedarían en el mismo registro de usuarios que el personal.
-   Con null, la página funciona en modo de prueba (cuentas ficticias en este navegador). */
-const FB_CFG=null, FB_V='13.5.0';
+   FB_REAL: proyecto de Firebase de la calculadora (no es secreto). No es el de las charlas, para que los
+   compradores no queden en el mismo registro que el personal.
+   En la vista previa de Claude o al abrir el archivo suelto, la página usa el modo de prueba. */
+const FB_REAL={apiKey:'AIzaSyCpoO-NGPFdi4Luw_9_G2dtlpPTk2N5MCo',authDomain:'calculadora-molinos.firebaseapp.com',projectId:'calculadora-molinos',storageBucket:'calculadora-molinos.firebasestorage.app',messagingSenderId:'510980401306',appId:'1:510980401306:web:f036eeea95598f43b61723'};
+const FB_CFG=window.claude||!/^http/.test(location.protocol)||/claude/.test(location.hostname)?null:FB_REAL, FB_V='13.5.0';
 /* Solo para el modo de prueba: en la versión real llega cada día desde Firestore (publico/tc). */
 const TC_PRUEBA={valor:'3.506',fecha:'2026-12-29',fuente:'decolecta'};
 let buyer=null;
