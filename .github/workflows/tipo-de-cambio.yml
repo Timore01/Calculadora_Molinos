@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 5
     env:
       FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-      DECOLECTA_TOKEN: ${{ secrets.DECOLECTA_TOKEN }}
+      DECOLECTA_TOKEN: ${{ secrets.DECOLECTA_TOKEN || secrets.DECOLETA || secrets.DECOLECTA || secrets.DECOLETA_TOKEN }}
       COMPARAR: ${{ inputs.comparar }}
     steps:
       - uses: actions/checkout@v4
