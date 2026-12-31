@@ -4,7 +4,7 @@ Página de Molinos & Cía. para que un comprador calcule su pedido de fertilizan
 
 - **Sin cuenta:** elige producto y cantidad, y ve su lista y el total en soles.
 - **Con cuenta:** ve el detalle por producto y genera la imagen del resumen.
-- **Molinos:** quien tiene permiso ve el botón «Precios» y publica los precios en dólares.
+- **Vendedor:** quien tiene permiso escribe el precio en dólares en el mismo formulario y pulsa «Guardar precio». También puede cambiar varios a la vez en «Lista de precios».
 - **Tipo de cambio:** venta de la SBS. Nadie lo edita en la página. Con el secreto `DECOLETA_TOKEN` se pide por fecha a [Decolecta](https://decolecta.gitbook.io/docs/servicios/integrations-1); sin él, o si falla, se lee del BCRP, que trae el mismo dato uno o dos días hábiles después. La página muestra la fecha del dato y no usa uno de más de 10 días.
 
 ## Estado
